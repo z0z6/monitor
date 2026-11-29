@@ -36,7 +36,7 @@ Bez klucza powstaje wersja `-debug.apk`, podpisana kluczem jednorazowym: kolejne
 (trzeba odinstalować starą, a dane znikną, więc najpierw zrób kopię w Ustawieniach → Ogólne). Stały klucz rozwiązuje to na zawsze:
 
 ```bash
-keytool -genkeypair -v -keystore monitor.keystore -alias monitor -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkeypair -v -keystore monitor.keystore -alias monitor -keyalg RSA -keysize 4096 -validity 10000
 base64 -w0 monitor.keystore   # wynik wklej jako sekret ANDROID_KEYSTORE_BASE64
 ```
 Sekrety repozytorium (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (np. `monitor`), `ANDROID_KEY_PASSWORD`.
