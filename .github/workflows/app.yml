@@ -128,6 +128,7 @@ jobs:
             echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/monitor.keystore" >> "$GITHUB_ENV"
             echo "GRADLE_TASK=assembleRelease" >> "$GITHUB_ENV"
           else
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "::error::Brak sekretów podpisu – wydanie nie może być podpisane kluczem debug."; exit 1; fi
             echo "GRADLE_TASK=assembleDebug" >> "$GITHUB_ENV"
           fi
       - name: Projekt Androida
